@@ -238,7 +238,7 @@ dm &lt;- dm %&gt;% fp_read_csv("plan.csv")</pre>
 
 <footer>
   <span>CC BY 4.0 Paolo Bosetti • University of Trento • Learn more at <a href="https://github.com/pbosetti/adas.utils">github.com/pbosetti/adas.utils</a> • Install: <code>install.packages("adas.utils")</code></span>
-  <span>adas.utils 1.4.1 • Updated: 2026-10</span>
+  <span>adas.utils 1.5.0 • Updated: 2026-11</span>
 </footer>
 </div>
 
@@ -336,12 +336,13 @@ dm &lt;- dm %&gt;% fp_read_csv("plan.csv")</pre>
         <div class="fn"><code><b>normplot</b>(data, var, breaks, linecolor = "red")</code><span>Normal probability plot: an alternative to the QQ plot with a probability axis.</span></div>
       </div>
       <h3>Multiple comparisons</h3>
-      <div class="fn"><code><b>ggTukey</b>(obj, ...)</code><span>Plot Tukey's HSD intervals with ggplot2. Accepts a <code>TukeyHSD</code> object (<code>which = 1</code>), or a data frame and a formula, optionally split by a second factor.</span></div>
+      <div class="fn"><code><b>ggTukey</b>(obj, ...)</code><span>Plot Tukey's HSD intervals with ggplot2. Accepts a <code>TukeyHSD</code> object (<code>which = 1</code>), or a data frame and a formula; group it (or use <code>.by</code>) for one series per group, extra groups as facets.</span></div>
       <img src="figures/tukey.png" style="width:100%;border:1px solid #e3e8ee;border-radius:3px" alt="Tukey HSD intervals by material">
 <pre>aov(Response ~ Temperature, df) %&gt;%
   TukeyHSD() %&gt;% ggTukey()
-df %&gt;% ggTukey(Response ~ Temperature,
-               splt = ~Material)</pre>
+df %&gt;% group_by(Material) %&gt;%
+  ggTukey(Response ~ Temperature)</pre>
+      <div class="fn"><code><b>geom_tukey</b>()</code><span>Same as a layer: <code>aes(response, factor)</code>; also <code>stat_tukey()</code>.</span></div>
     </section>
   </div>
 
@@ -377,8 +378,8 @@ df %&gt;% ggTukey(Response ~ Temperature,
 </div>
 
 <footer>
-  <span>CC BY 4.0 Paolo Bosetti • University of Trento • Learn more at <a href="https://github.com/pbosetti/adas.utils">github.com/pbosetti/adas.utils</a> • Course: <a href="https://paolobosetti.quarto.pub/ADAS/">paolobosetti.quarto.pub/ADAS</a></span>
-  <span>adas.utils 1.4.1 • Updated: 2026-10</span>
+  <span>CC BY 4.0 Paolo Bosetti • University of Trento • Learn more at <a href="https://github.com/pbosetti/adas.utils">github.com/pbosetti/adas.utils</a> • Course: <a href="https://pbosetti.github.io/">pbosetti.github.io</a></span>
+  <span>adas.utils 1.5.0 • Updated: 2026-11</span>
 </footer>
 </div>
 

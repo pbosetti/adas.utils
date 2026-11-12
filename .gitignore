@@ -5,3 +5,7 @@ inst/doc
 
 *.nb.html
 CRAN-SUBMISSION
+
+..RCheck
+.Rhistory
+.DS_Store

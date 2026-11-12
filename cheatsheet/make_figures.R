@@ -141,7 +141,8 @@ save(p, "qqhn")
 # --- Tests & diagnostics ------------------------------------------------------
 p <- battery %>%
   mutate(Material = LETTERS[Material]) %>%
-  ggTukey(Response ~ Temperature, splt = ~Material) +
+  group_by(Material) %>%
+  ggTukey(Response ~ Temperature) +
   theme_cs(legend.position = "top", legend.title = element_blank(), legend.margin = margin(),
            legend.box.spacing = unit(0, "pt"))
 save(p, "tukey", 2.3, 1.25)
